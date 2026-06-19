@@ -1,0 +1,20 @@
+---
+interface Props {
+	whatsappUrl: string;
+}
+
+const { whatsappUrl } = Astro.props;
+---
+
+<section class="cta-pattern relative overflow-hidden bg-acid px-4 py-24 text-center sm:px-6 lg:py-32">
+	<div class="relative mx-auto max-w-site">
+		<div class="section-label justify-center text-[#5d7e32] before:bg-ink">El siguiente paso</div>
+		<h2 class="section-title mx-auto max-w-4xl text-[clamp(3rem,6vw,4.8rem)]">¿Tu sistema digital está <em>listo para crecer?</em></h2>
+		<p class="mx-auto my-7 max-w-xl text-sm leading-6">Revisemos tu sitio, campañas y medición para detectar oportunidades claras de mejora.</p>
+		<a class="inline-flex min-h-14 w-full items-center justify-center gap-6 rounded-[3px] bg-ink px-6 text-xs font-bold text-white transition hover:-translate-y-0.5 sm:w-auto" href={whatsappUrl} target="_blank" rel="noopener">
+			Solicitar diagnóstico por WhatsApp
+			<svg class="size-[18px]" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg>
+		</a>
+		<small class="mt-5 block text-[8px] uppercase tracking-[.08em] text-[#57762f]">Sin compromiso · Respuesta directa · Diagnóstico inicial</small>
+	</div>
+</section>

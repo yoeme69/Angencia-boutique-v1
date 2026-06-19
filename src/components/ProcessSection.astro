@@ -1,0 +1,23 @@
+---
+import { processSteps } from "../lib/site";
+---
+
+<section class="section-pad bg-[#f6f4ed]" id="metodo">
+	<div class="mx-auto flex max-w-site flex-col justify-between gap-7 px-4 sm:px-6 lg:flex-row lg:items-end lg:px-8">
+		<div>
+			<div class="section-label">Nuestro método</div>
+			<h2 class="section-title">Cómo <em>trabajamos</em></h2>
+		</div>
+		<p class="max-w-sm text-sm leading-7 text-muted">De la auditoría a la optimización continua, cada etapa tiene un objetivo claro.</p>
+	</div>
+	<div data-process-grid class="mx-auto mt-14 grid max-w-site px-4 sm:px-6 lg:mt-20 lg:grid-cols-5 lg:border-t lg:border-ink/15 lg:px-8">
+		{processSteps.map(([number, title, text], index) => (
+			<article data-process-step class="relative min-h-36 border-l border-ink/15 py-6 pl-10 lg:min-h-60 lg:border-l-0 lg:pl-0 lg:pr-5">
+				<div class:list={["absolute left-[-5px] top-7 size-[9px] rounded-full border-2 border-[#f6f4ed] lg:left-0 lg:top-[-5px]", index === 0 ? "bg-acid-dark shadow-[0_0_0_3px_rgba(142,212,62,.2)]" : "bg-[#999d94]"]}></div>
+				<span class="text-[9px] text-muted/75">{number}</span>
+				<h3 class="mb-3 mt-2 text-lg font-semibold lg:mt-14">{title}</h3>
+				<p class="max-w-48 text-[11px] leading-5 text-muted">{text}</p>
+			</article>
+		))}
+	</div>
+</section>

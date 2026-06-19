@@ -1,0 +1,22 @@
+<section class="section-pad overflow-hidden bg-paper-dark" id="enfoque">
+	<div class="mx-auto grid max-w-site items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+		<div class="boutique-orbit order-2 lg:order-1" aria-hidden="true">
+			<div class="orbit orbit-inner"></div>
+			<div class="orbit orbit-outer"></div>
+			<div class="orbit-center"><span>NODO</span><small>Tu equipo</small></div>
+			<div class="orbit-node orbit-strategy"><i></i><span>Estrategia<small>Objetivos de negocio</small></span></div>
+			<div class="orbit-node orbit-execution"><i></i><span>Ejecución<small>Campañas + web</small></span></div>
+			<div class="orbit-node orbit-data"><i></i><span>Datos<small>Tracking + reporting</small></span></div>
+		</div>
+		<div class="order-1 lg:order-2">
+			<div class="section-label">Enfoque boutique</div>
+			<h2 class="section-title">Pocos clientes. Más involucramiento. <em>Mejor visibilidad.</em></h2>
+			<p class="my-8 text-sm leading-7 text-muted">No trabajamos como una agencia masiva. Nos integramos como un equipo técnico y estratégico para ordenar la adquisición digital de cada cliente.</p>
+			<ul class="grid sm:grid-cols-2">
+				{["Atención directa", "Implementación técnica", "Reportes claros", "Optimización continua", "Visión de negocio"].map((item, index) => (
+					<li class="border-t border-ink/15 py-4 text-xs font-semibold"><span class="mr-3 text-[8px] text-muted/70">{String(index + 1).padStart(2, "0")}</span>{item}</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,61 @@
+<div data-dashboard class="relative mx-auto w-full max-w-[680px] rounded-[9px] border border-white/10 bg-[#f7f8f5] text-[#232520] shadow-[0_45px_100px_rgba(0,0,0,.55)] lg:origin-center lg:[transform:perspective(1400px)_rotateY(-4deg)_rotateX(1deg)]" aria-label="Vista ilustrativa de un dashboard de performance">
+	<div class="flex h-[50px] items-center justify-between border-b border-[#e4e6e0] px-3 sm:px-[18px]">
+		<div class="flex items-center gap-2 text-[8px] font-bold uppercase tracking-[.06em] sm:text-[9px]">
+			<span class="size-3.5 rounded-full border-4 border-dotted border-[#92d745]"></span>
+			Performance overview
+		</div>
+		<div class="rounded-[3px] border border-[#dde0d9] px-2 py-1.5 text-[7px] text-[#676b63] sm:text-[8px]">Últimos 30 días</div>
+	</div>
+	<div class="p-2 sm:p-4">
+		<div class="grid grid-cols-3 gap-2.5">
+			{[
+				["Inversión", "$184.2k", "↗ 12.4%"],
+				["Conversiones", "1,284", "↗ 18.7%"],
+				["CPA", "$143.45", "↘ 8.2%"],
+			].map(([label, value, change]) => (
+				<div data-metric class="relative min-h-[70px] rounded border border-[#e6e8e2] bg-white p-2.5 sm:min-h-[83px] sm:p-[13px]">
+					<span class="mb-2 block text-[7px] text-[#777b73] sm:text-[8px]">{label}</span>
+					<strong class="text-sm tracking-[-.04em] sm:text-xl">{value}</strong>
+					<small class="absolute bottom-3 right-3 hidden text-[7px] text-[#5d9d2c] sm:block">{change}</small>
+				</div>
+			))}
+		</div>
+		<div class="mt-2.5 rounded border border-[#e6e8e2] bg-white p-3.5">
+			<div class="flex items-start justify-between">
+				<div><span class="text-[8px] text-[#74786f]">Revenue performance</span><strong class="mt-1 block text-lg">$782,450</strong></div>
+				<div class="text-[7px] text-[#7f827b]"><i class="mr-1 inline-block size-1.5 rounded-full bg-acid-dark"></i> Revenue</div>
+			</div>
+			<div class="relative mt-3 h-[130px] sm:h-[170px]">
+				<div class="absolute inset-x-0 bottom-5 top-0 flex flex-col justify-between">{[1,2,3,4].map(() => <i class="border-t border-dashed border-[#e5e8e1]"></i>)}</div>
+				<svg class="absolute inset-x-0 bottom-5 top-0 h-[calc(100%-20px)] w-full overflow-visible" viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true">
+					<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#bafc63" stop-opacity=".25" /><stop offset="100%" stop-color="#bafc63" stop-opacity="0" /></linearGradient></defs>
+					<path data-chart-area fill="url(#area)" stroke="none" d="M0 152 C55 142 65 118 118 126 S190 83 240 102 S306 76 354 86 S415 36 465 58 S535 19 600 28 L600 190 L0 190Z" />
+					<path data-chart-line class="chart-main-line" d="M0 152 C55 142 65 118 118 126 S190 83 240 102 S306 76 354 86 S415 36 465 58 S535 19 600 28" />
+					<path class="chart-secondary-line" d="M0 167 C65 163 80 151 137 155 S210 136 267 145 S330 122 389 130 S462 106 515 116 S570 97 600 100" />
+				</svg>
+				<div class="absolute inset-x-0 bottom-0 flex justify-between text-[6px] text-[#9b9e97]"><span>01 Jun</span><span>08 Jun</span><span>15 Jun</span><span>22 Jun</span><span>30 Jun</span></div>
+			</div>
+		</div>
+		<div class="mt-2.5 grid gap-2.5 sm:grid-cols-[1.6fr_1fr]">
+			<div class="rounded border border-[#e6e8e2] bg-white p-[13px]">
+				<div class="mb-2 text-[8px] text-[#74786f]">Performance por canal</div>
+				{[["G", "Google Ads", "642 conv.", "4.8x"], ["M", "Meta Ads", "498 conv.", "3.9x"]].map(([icon, channel, conversions, roas]) => (
+					<div class="grid grid-cols-[25px_1fr_auto] items-center gap-2 border-t border-[#f0f1ed] py-2">
+						<i class:list={["grid size-[22px] place-items-center rounded text-[8px] font-extrabold not-italic text-white", icon === "G" ? "bg-[#4285f4]" : "bg-[#222]"]}>{icon}</i>
+						<span class="text-[8px] font-semibold">{channel}<small class="mt-0.5 block text-[6px] font-normal text-[#92968e]">{conversions}</small></span>
+						<b class="text-[9px]">{roas}</b>
+					</div>
+				))}
+			</div>
+			<div class="hidden rounded border border-[#e6e8e2] bg-white p-[13px] sm:grid sm:grid-cols-2 sm:items-center">
+				<div class="col-span-2 mb-2 text-[8px] text-[#74786f]">Mix de inversión</div>
+				<div class="donut"><span>62%<small>Search</small></span></div>
+				<div class="text-[6px] leading-5 text-[#84877f]"><i class="mr-1 inline-block size-1.5 bg-acid-dark"></i> Search<br /><i class="mr-1 inline-block size-1.5 bg-[#e7e9e4]"></i> Social</div>
+			</div>
+		</div>
+	</div>
+	<div data-dashboard-status class="absolute -bottom-6 left-3 flex items-center gap-2.5 rounded border border-[#3a3e35] bg-[#22251f] px-4 py-3 text-white shadow-xl sm:bottom-14 sm:-left-8">
+		<i class="size-2 rounded-full bg-acid shadow-[0_0_10px_#bafd63]"></i>
+		<span class="text-[8px] font-bold">Tracking activo<small class="mt-1 block text-[6px] font-normal text-white/45">Todos los eventos recibiendo datos</small></span>
+	</div>
+</div>

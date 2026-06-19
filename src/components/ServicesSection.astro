@@ -1,0 +1,72 @@
+---
+import { detailedServices, industries, services } from "../lib/site";
+
+interface Props {
+	whatsappUrl: string;
+}
+
+const { whatsappUrl } = Astro.props;
+---
+
+<section class="section-pad bg-ink text-white" id="servicios">
+	<div class="mx-auto max-w-site px-4 text-center sm:px-6 lg:px-8">
+		<div class="section-label section-label-light justify-center">El sistema</div>
+		<h2 class="section-title">Adquisición, conversión, medición <em>y optimización.</em></h2>
+		<p class="mt-5 text-sm text-white/50">Cuatro capacidades conectadas. Una sola visión de negocio.</p>
+	</div>
+	<div data-services-grid class="mx-auto mt-16 grid max-w-site gap-3 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+		{services.map((service) => (
+			<article data-service-card class="group min-h-[310px] rounded-[5px] border border-white/10 bg-[#1e211d] p-7 transition duration-300 hover:-translate-y-1 hover:border-white/25 sm:min-h-[345px] sm:p-9">
+				<div class="flex items-start justify-between">
+					<span class="text-[10px] text-white/35">{service.number}</span>
+					<div class="grid size-12 place-items-center rounded-full border border-white/15 text-acid">
+						{service.icon === "target" && <svg class="size-[22px]" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="m16 8 5-5m-1 0h1v1" /></svg>}
+						{service.icon === "window" && <svg class="size-[22px]" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01" /></svg>}
+						{service.icon === "pulse" && <svg class="size-[22px]" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg>}
+						{service.icon === "chart" && <svg class="size-[22px]" viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3" /></svg>}
+					</div>
+				</div>
+				<h3 class="mb-4 mt-10 text-[27px] font-medium tracking-[-.035em] sm:mt-14">{service.title}</h3>
+				<p class="max-w-lg text-[13px] leading-7 text-white/55">{service.text}</p>
+				<div class="mt-6 flex flex-wrap gap-1.5">
+					{service.tags.map((tag) => <span class="rounded-sm border border-white/10 bg-white/5 px-2.5 py-1.5 text-[8px] uppercase tracking-[.06em] text-white/60">{tag}</span>)}
+				</div>
+			</article>
+		))}
+	</div>
+</section>
+
+<section class="section-pad bg-paper">
+	<div class="mx-auto grid max-w-site gap-14 px-4 sm:px-6 lg:grid-cols-[.78fr_1.22fr] lg:gap-28 lg:px-8">
+		<div class="self-start lg:sticky lg:top-16">
+			<div class="section-label">Servicios</div>
+			<h2 class="section-title text-[clamp(2.7rem,5vw,3.4rem)]">Lo que podemos <em>construir juntos.</em></h2>
+			<p class="my-7 max-w-sm text-[13px] leading-7 text-muted">Activamos las piezas que tu negocio necesita, sin venderte complejidad innecesaria.</p>
+			<a class="inline-flex gap-6 border-b border-ink pb-2 text-xs font-bold" href={whatsappUrl} target="_blank" rel="noopener">Cuéntanos qué necesitas <span>↗</span></a>
+		</div>
+		<div>
+			{detailedServices.map((service, index) => (
+				<div class="grid min-h-20 grid-cols-[45px_1fr_auto] items-center border-t border-ink/15 last:border-b">
+					<span class="text-[8px] text-muted/70">{String(index + 1).padStart(2, "0")}</span>
+					<h3 class="m-0 text-[15px] font-medium sm:text-[17px]">{service}</h3>
+					<i class="grid size-7 place-items-center rounded-full border border-ink/15 text-[11px] not-italic">↗</i>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<section class="section-pad bg-[#22241f] text-white">
+	<div class="mx-auto grid max-w-site items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1fr_.9fr] lg:gap-28 lg:px-8">
+		<div>
+			<div class="section-label section-label-light">Para quién es</div>
+			<h2 class="section-title">Marcas que necesitan claridad <em>antes de escalar.</em></h2>
+			<p class="mt-8 max-w-xl text-sm leading-7 text-white/55">Trabajamos con negocios que ya venden o están listos para invertir en adquisición digital, pero necesitan una base más profesional para medir, optimizar y crecer.</p>
+		</div>
+		<div class="flex flex-wrap justify-start gap-2.5 lg:justify-center">
+			{industries.map((industry, index) => (
+				<span class:list={["rounded-full border px-4 py-3.5 text-[11px] transition hover:rotate-0", index === 5 ? "border-acid bg-acid text-ink" : "border-white/15 text-white/70", index % 2 ? "rotate-2" : "-rotate-2"]}>{industry}</span>
+			))}
+		</div>
+	</div>
+</section>

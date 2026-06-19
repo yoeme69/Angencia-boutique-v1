@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+	description: string;
+	whatsappUrl: string;
+}
+
+const { title, description, whatsappUrl } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#151714" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>{title}</title>
+	</head>
+	<body class="overflow-x-hidden bg-paper font-sans text-ink antialiased">
+		<slot />
+		<footer class="bg-ink px-4 pb-6 pt-16 text-white sm:px-6 lg:px-8">
+			<div class="mx-auto grid max-w-site gap-9 border-b border-white/10 pb-14 md:grid-cols-3">
+				<a class="brand" href="#top" aria-label="NODO, inicio">
+					<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+					<span>NODO<small>PERFORMANCE SYSTEMS</small></span>
+				</a>
+				<p class="text-sm leading-7 text-white/50">
+					Campañas, sitios y dashboards conectados<br />para vender mejor.
+				</p>
+				<div class="flex flex-wrap gap-7 text-xs text-white/70 md:justify-end">
+					<a class="transition hover:text-acid" href="#servicios">Servicios</a>
+					<a class="transition hover:text-acid" href="#metodo">Método</a>
+					<a class="transition hover:text-acid" href={whatsappUrl} target="_blank" rel="noopener">WhatsApp ↗</a>
+				</div>
+			</div>
+			<div class="mx-auto flex max-w-site flex-col gap-3 pt-5 text-[9px] uppercase tracking-[.12em] text-white/35 sm:flex-row sm:justify-between">
+				<span>© 2026 NODO Performance Systems</span>
+				<span>Hecho con claridad. Medido con precisión.</span>
+			</div>
+		</footer>
+		<script>
+			import "../scripts/animations";
+		</script>
+	</body>
+</html>

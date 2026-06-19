@@ -1,0 +1,35 @@
+---
+const problems = [
+	["01", "chart", "Campañas sin medición confiable"],
+	["02", "window", "Sitios o landings que no convierten"],
+	["03", "bars", "Reportes difíciles de interpretar"],
+	["04", "clock", "Decisiones basadas en métricas sueltas"],
+] as const;
+---
+
+<section class="section-pad bg-paper">
+	<div class="mx-auto grid max-w-site items-end gap-12 px-4 sm:px-6 lg:grid-cols-[1.25fr_.75fr] lg:gap-24 lg:px-8">
+		<div>
+			<div class="section-label">El problema</div>
+			<h2 class="section-title max-w-3xl">Invertir más no sirve si no sabes <em>qué está funcionando.</em></h2>
+		</div>
+		<div class="text-[15px] leading-7 text-muted">
+			<p>Campañas activas, reportes manuales, sitios que no convierten y medición incompleta hacen difícil tomar decisiones claras.</p>
+			<p class="mt-5 text-ink">Nuestro enfoque conecta cada parte del sistema: tráfico, conversión, tracking y reporting.</p>
+		</div>
+	</div>
+	<div class="mx-auto mt-16 grid max-w-site grid-cols-1 border-y border-ink/15 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+		{problems.map(([number, icon, title]) => (
+			<article class="min-h-44 border-x border-b border-ink/15 p-6 sm:min-h-52 sm:border-b-0 sm:border-l-0 lg:min-h-56 lg:border-r">
+				<span class="text-[9px] text-muted/70">{number}</span>
+				<svg class="mb-6 mt-8 size-7" viewBox="0 0 24 24" aria-hidden="true">
+					{icon === "chart" && <><path d="M4 19V9m5 10V5m5 14v-7m5 7V3" /><path d="m3 6 5 3 5-5 8 4" /></>}
+					{icon === "window" && <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M8 14h8" /></>}
+					{icon === "bars" && <><path d="M5 20V10m7 10V4m7 16v-7" /><path d="M3 20h18" /></>}
+					{icon === "clock" && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
+				</svg>
+				<h3 class="max-w-48 text-base font-semibold leading-snug">{title}</h3>
+			</article>
+		))}
+	</div>
+</section>

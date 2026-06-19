@@ -1,0 +1,53 @@
+---
+import DashboardPreview from "./DashboardPreview.astro";
+
+interface Props {
+	whatsappUrl: string;
+}
+
+const { whatsappUrl } = Astro.props;
+---
+
+<section class="hero-grid-bg relative overflow-hidden bg-ink pb-20 pt-32 text-white sm:pt-40 lg:min-h-[890px] lg:pb-28 lg:pt-44">
+	<div class="pointer-events-none absolute -right-52 top-8 size-[700px] rounded-full bg-acid/10 blur-[110px]"></div>
+	<div class="relative mx-auto grid max-w-site items-center gap-16 px-4 sm:px-6 lg:grid-cols-[.86fr_1.14fr] lg:gap-16 lg:px-8">
+		<div class="hero-copy">
+			<div data-hero-item class="eyebrow">
+				<span></span> Boutique de performance infrastructure
+			</div>
+			<h1 data-hero-item class="max-w-2xl text-[clamp(3.2rem,7vw,5.4rem)] font-medium leading-[.93] tracking-[-.06em]">
+				Paid media, sitios web y dashboards
+				<em class="mt-2 block font-serif font-normal text-acid">con datos claros.</em>
+			</h1>
+			<p data-hero-item class="mt-8 max-w-xl text-[15px] leading-7 text-white/65 sm:text-[17px]">
+				No solo gestionamos anuncios. Construimos la base digital para medir,
+				optimizar y crecer: campañas, conversión, tracking y reporting conectados.
+			</p>
+			<div data-hero-item class="mt-9 flex flex-col gap-3 sm:flex-row">
+				<a class="button-primary" href={whatsappUrl} target="_blank" rel="noopener">
+					Agendar diagnóstico
+					<svg class="size-[18px]" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg>
+				</a>
+				<a class="button-secondary" href="#servicios">Ver servicios</a>
+			</div>
+			<div data-hero-item class="mt-10 flex items-center gap-4">
+				<span class="flex">
+					{["G", "M", "L"].map((letter, index) => (
+						<i class:list={["grid size-7 place-items-center rounded-full border-2 border-ink text-[8px] not-italic text-white/80", index === 0 ? "bg-[#3a3d37]" : index === 1 ? "bg-[#596050] -ml-2" : "bg-[#707765] -ml-2"]}>{letter}</i>
+					))}
+				</span>
+				<p class="m-0 text-[9px] leading-4 text-white/40">
+					<strong class="font-semibold text-white/75">Estrategia + ejecución técnica</strong><br />
+					Un solo equipo, de punta a punta.
+				</p>
+			</div>
+		</div>
+		<DashboardPreview />
+	</div>
+	<div class="relative mx-auto mt-16 flex max-w-site items-center gap-6 overflow-hidden border-t border-white/10 px-4 pt-7 text-[9px] uppercase tracking-[.14em] text-white/40 sm:justify-around sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[90px] lg:pt-0">
+		<span class="whitespace-nowrap">Paid media</span><i class="size-1 shrink-0 rounded-full bg-white/25"></i>
+		<span class="whitespace-nowrap">Web & landing pages</span><i class="size-1 shrink-0 rounded-full bg-white/25"></i>
+		<span class="whitespace-nowrap">Tracking</span><i class="size-1 shrink-0 rounded-full bg-white/25"></i>
+		<span class="whitespace-nowrap">Dashboards</span>
+	</div>
+</section>

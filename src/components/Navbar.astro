@@ -1,0 +1,25 @@
+---
+interface Props {
+	whatsappUrl: string;
+}
+
+const { whatsappUrl } = Astro.props;
+---
+
+<header class="absolute inset-x-0 top-0 z-30 border-b border-white/10 text-white">
+	<div class="mx-auto flex h-[70px] max-w-site items-center justify-between px-4 sm:h-[82px] sm:px-6 lg:px-8">
+		<a class="brand" href="#top" aria-label="NODO, inicio">
+			<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+			<span>NODO<small class="max-[420px]:hidden">PERFORMANCE SYSTEMS</small></span>
+		</a>
+		<nav class="hidden items-center gap-10 text-[13px] text-white/70 md:flex" aria-label="Navegación principal">
+			<a class="transition hover:text-white" href="#servicios">Servicios</a>
+			<a class="transition hover:text-white" href="#metodo">Método</a>
+			<a class="transition hover:text-white" href="#enfoque">Enfoque</a>
+		</nav>
+		<a class="inline-flex items-center gap-5 rounded-[3px] bg-acid px-4 py-3 text-xs font-bold text-ink transition hover:-translate-y-0.5 hover:bg-acid-light" href={whatsappUrl} target="_blank" rel="noopener">
+			Hablemos
+			<svg class="hidden size-4 sm:block" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg>
+		</a>
+	</div>
+</header>
